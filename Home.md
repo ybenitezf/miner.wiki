@@ -11,4 +11,6 @@ $ cd miner
 
 ## Configuración
 
-Sección principal
+El archivo de configuración se encuentra en la raíz del proyecto bajo el nombre de ```config.ini```, cuenta con una sección principal (```[main]```) y puede contener tantas secciones como necesiten los [plugins](plugins)
+
+### Sección principal
