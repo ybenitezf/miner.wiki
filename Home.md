@@ -14,3 +14,15 @@ $ cd miner
 El archivo de configuración se encuentra en la raíz del proyecto bajo el nombre de ```config.ini```, cuenta con una sección principal (```[main]```) y puede contener tantas secciones como necesiten los [plugins](plugins)
 
 ### Sección principal
+
+```
+[main]
+logfile=logs
+plugins=plug1,plug2
+
+# directorio que los plugin pueden usar para guardar sus datos
+data_dir=data
+```
+* ```logfile``` es el nombre del archivo de log o la carpeta donde estos se encuentran, si es una carpeta cada log sera leído en el orden en que sean agregado a la lista de logs a procesar, no debe suponerse un orden especifico.
+* ```plugins``` lista separada por coma de los módulos que contienen la definición de los plugins a activar.
+* ```data_dir``` es el directorio que puede usarse por los plugins para guardar archivos de trabajo, base de datos, etc.
