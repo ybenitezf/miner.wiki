@@ -45,7 +45,7 @@ Lo más habitual sería que el autor solo este interesado en la instancias de ``
 
 ## ejemplo de plugin:
 
-Cuenta la cantidad veces que un usuario entra en facebook e imprime en la consola al final de la ejecución de miner esa lista.
+Cuenta la cantidad veces que cada usuario entra en facebook e imprime en la consola al final de la ejecución de miner esa lista.
 
 ```python
 from parser.logParser import LogObserverPlugin, SQUIDLogEntry, CommonLogEntry
