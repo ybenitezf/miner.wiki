@@ -12,6 +12,25 @@ Cada plugin debe heredar de la clase ```LogObserverPlugin``` e implementar los m
         pass
 ```
 
+Cada plugin puede tener su propia configuración vía ```config.ini```, como convención la sección de configuración de cada plugin debe nombrarse con el nombre de la clase del plugin, por ejemplo:
+
+```
+[CategoryClassifier]
+categorias=categories
+database=db/database.db
+output=out.arff
+```
+
+Los plugins podrán acceder a esta configuración mediante el atributo ```config``` de la clase ```LogObserverPlugin```, es decir es un atributo que heredan de la clase padre, debido a esto los plugins están obligados a llamar primero el método ```__init__``` de ```LogObserverPlugin```, por ejemplo:
+
+```python
+class CategoryClassifier(LogObserverPlugin):
+
+    def __init__(self, *args, **kwargs):
+        super(CategoryClassifier, self).__init__(*args, **kwargs)
+        classes_dir = self.config.get('CategoryClassifier', 'categorias')
+```
+
 ## ejemplo de plugin:
 
 Cuenta la cantidad veces que un usuario entra en facebook e imprime en la consola al final de la ejecución de miner esa lista.
