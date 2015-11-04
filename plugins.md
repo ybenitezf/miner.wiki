@@ -31,6 +31,18 @@ class CategoryClassifier(LogObserverPlugin):
         classes_dir = self.config.get('CategoryClassifier', 'categorias')
 ```
 
+En el método ```notificar``` de cada plugin, es responsabilidad del autor chequear que la instancia recibida sea al menos una instancia de ```LogEntry```:
+
+```python
+    ...
+    def notificar(self, entry):
+        if isinstance(entry, LogEntry):
+           # cuando estemos seguros de que entry es en realidad lo que esperamos
+    ...
+```
+
+Lo más habitual sería que el autor solo este interesado en la instancias de ```SQUIDLogEntry``` (entradas de log del proxy) o ```CommonLogEntry``` (entradas del log de apache).
+
 ## ejemplo de plugin:
 
 Cuenta la cantidad veces que un usuario entra en facebook e imprime en la consola al final de la ejecución de miner esa lista.
